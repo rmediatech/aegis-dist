@@ -5,9 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.5.0] - 2026-11-08
+## [0.5.0] - 2026-11-26
 
 ### Added & Re-Architected (`SOVEREIGN-CHANGELOG-E2E-01`)
+- **`[Protocol / Identity]` Sovereign Sibling Attestation & Multi-OS Distribution Matrix (`SOVEREIGN-SIBLING-01` & `SOVEREIGN-RELEASE-LIFECYCLE-01`)**:
+  - *Root Cause Dissection*: In a sovereign mesh where defensive sinks, reverse proxies, and fleet radars run independently, inter-daemon communication was treated identically to wild internet traffic, triggering aggressive rate limits and false-positive intrusion alarms during legitimate cluster telemetry sweeps.
+  - *Architectural & Mathematical Resolution*:
+    1. **Immutable Watermark & Challenge-Response**: Embedded the RMediaTech Sovereign Lineage Watermark (`4E428019A109578B`) with constant-time HMAC-SHA256 anti-replay validation ($\le 60\text{s}$ time-drift window).
+    2. **Autonomous Sibling Privilege**: When verified sibling daemons (Aegis, Phylax, Propylea, Sekhmet, Vox, Conduit) communicate, rate-limiting tarpits are automatically bypassed and unthrottled telemetry pipes are unlocked while maintaining zero-trust rejection of unauthenticated wild actors.
+    3. **Multi-OS Standalone Compilation Matrix**: Added standalone Windows 64-bit PE binary distribution (`x86_64-pc-windows-gnu` / `aegis.exe`) alongside static Musl Linux PIE (`x86_64-unknown-linux-musl`), dual-signed with GPG release key `4E428019A109578B`.
+  - *Empirical Verification*: 20/20 green tests in `tests/adversarial_sibling_aegis_tests.rs` asserting instant sibling recognition, replay resistance, and multi-OS binary parity.
+
 - **`[Protocol / Transport Topology]` Ground-Floor Topology-Aware RFC 2308 NODATA Synthesis for AAAA Filtering (`aegis::forward`, `aegis::server::forward_stage`, `aegis::config::types::AaaaFilterMode`) (`SOVEREIGN-RFC-BAREMETAL-01`)**:
   - *Root Cause Dissection*: On customer networks where local routers advertise IPv6 link-local/ULA prefixes without valid upstream default IPv6 WAN routing (`::/0`), forwarding upstream public `AAAA` records triggers RFC 6724 "Happy Eyeballs" socket timeout penalties across Android, Linux, and Apple network stacks. Sockets attempt unreachable IPv6 destinations first, incurring up to 2,000ms timeouts per connection and generating tens of thousands of `ENETUNREACH` socket failure loops across streaming media apps (e.g. Pluto TV, YouTube, Instagram).
   - *Architectural & Mathematical Resolution*:

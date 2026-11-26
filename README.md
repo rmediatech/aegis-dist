@@ -6,8 +6,8 @@
 [![Release](https://img.shields.io/badge/Release-v0.5.0-brightgreen.svg)](https://github.com/rmediatech/aegis-dist/releases/tag/v0.5.0)
 [![Downloads](https://img.shields.io/badge/Downloads-rmediatech.com%2Fdownloads-blue.svg)](https://rmediatech.com/downloads)
 [![TDD Tests](https://img.shields.io/badge/TDD%20Tests-60%2F60%20Passed%20(100%25)-brightgreen.svg)](#)
-[![Platform](https://img.shields.io/badge/Platform-Linux%20(Musl%20Static)-blue.svg)](#)
-[![Arch](https://img.shields.io/badge/Arch-x86__64%20%7C%20aarch64-blueviolet.svg)](#)
+[![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Windows-blue.svg)](#)
+[![Multi-OS Binaries](https://img.shields.io/badge/Multi--OS%20Binaries-Linux%20%26%20Windows-blueviolet.svg)](#)
 [![Provenance](https://img.shields.io/badge/Provenance-GPG%20Signed%20(SOVEREIGN--SIGN--01)-blueviolet.svg)](SOVEREIGN_RELEASE_KEY.asc)
 [![Security Standard](https://img.shields.io/badge/security-AGY--RULE--SOVEREIGN-green.svg)](https://rmediatech.com)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%2FApache--2.0-blue.svg)](LICENSE)
@@ -38,7 +38,8 @@ Verified standalone binaries are distributed directly through the **[RMediaTech 
 
 | Platform | Architecture | Checksum (SHA-256) | Vault Download |
 | :--- | :--- | :--- | :--- |
-| **Linux (Static Musl)** | `x86_64` | `5e19a9c886838dd5534fc00e98f7cdb5b7452c8df45646d0209b9481ab347d0d` | [Download (5.1 MB)](https://rmediatech.com/bin/aegis) |
+| **Linux (Static Musl)** | `x86_64` | `4fc750891a3044d1bc4697ad1b7b74494473b55ec45e27a749f268880896654a` | [Download (4.9 MB)](https://rmediatech.com/bin/aegis) |
+| **Windows (Standalone PE)** | `x86_64` | `dc9998c1c6e01f4772b51005d839aacab1820a628786ad51105fec77aa320e9f` | [Download (7.6 MB)](https://rmediatech.com/bin/aegis.exe) |
 
 ### 1-Click Stream Download & Installation
 ```bash
