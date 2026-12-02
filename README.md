@@ -43,6 +43,8 @@ Verified standalone binaries are distributed directly through the **[RMediaTech 
 | **Linux (Static Musl)** | `x86_64` | `c34dd9a25a4042289a453b87e8d7bf12e4fb7dbd46c71006cc013bb437a21a88` | [Download (6.7 MB)](https://rmediatech.com/bin/aegis) |
 | **Windows (Standalone PE)** | `x86_64` | `2d198c8cf3f819a471f6c46defdd9881e6ab494da394c20caa77e4e16ae1124b` | [Download (9.3 MB)](https://rmediatech.com/bin/aegis.exe) |
 
+> **Platform Scope:** Pre-compiled multi-OS binaries are provided for **Linux (`x86_64`)** and **Windows (`x86_64`)** only. **No pre-compiled macOS / OS X binaries exist.**
+
 ### Direct Download & Installation (Linux & Windows)
 ```bash
 # Linux (x86_64 Static Musl)
