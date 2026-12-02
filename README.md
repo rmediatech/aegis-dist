@@ -3,7 +3,7 @@
 > **Microsecond Authoritative & Defensive Sinkhole DNS Daemon, RFC 2308 Topology-Aware Filter & Mirage Deception Engine**  
 > *Zero cloud dependencies • Pure safe Rust • Musl static standalone binary • 100% Adversarial TDD Tested*
 
-[![Release](https://img.shields.io/badge/Release-v0.5.0-brightgreen.svg)](https://github.com/rmediatech/aegis-dist/releases/tag/v0.5.0)
+[![Release](https://img.shields.io/badge/Release-v0.5.1-brightgreen.svg)](https://github.com/rmediatech/aegis-dist/releases/tag/v0.5.1)
 [![Sovereign Lineage: 4E428019A109578B](https://img.shields.io/badge/lineage-4E428019A109578B-00e5ff.svg)](https://rmediatech.com)
 [![Standard: SOVEREIGN-SIBLING-01](https://img.shields.io/badge/standard-SOVEREIGN--SIBLING--01-green.svg)](https://rmediatech.com)
 [![Downloads](https://img.shields.io/badge/Downloads-rmediatech.com%2Fdownloads-blue.svg)](https://rmediatech.com/downloads)
@@ -40,8 +40,8 @@ Verified standalone binaries are distributed directly through the **[RMediaTech 
 
 | Platform | Architecture | Checksum (SHA-256) | Vault Download |
 | :--- | :--- | :--- | :--- |
-| **Linux (Static Musl)** | `x86_64` | `4fc750891a3044d1bc4697ad1b7b74494473b55ec45e27a749f268880896654a` | [Download (4.9 MB)](https://rmediatech.com/bin/aegis) |
-| **Windows (Standalone PE)** | `x86_64` | `dc9998c1c6e01f4772b51005d839aacab1820a628786ad51105fec77aa320e9f` | [Download (7.6 MB)](https://rmediatech.com/bin/aegis.exe) |
+| **Linux (Static Musl)** | `x86_64` | `c34dd9a25a4042289a453b87e8d7bf12e4fb7dbd46c71006cc013bb437a21a88` | [Download (6.7 MB)](https://rmediatech.com/bin/aegis) |
+| **Windows (Standalone PE)** | `x86_64` | `2d198c8cf3f819a471f6c46defdd9881e6ab494da394c20caa77e4e16ae1124b` | [Download (9.3 MB)](https://rmediatech.com/bin/aegis.exe) |
 
 ### 1-Click Stream Download & Installation
 ```bash
