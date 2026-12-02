@@ -43,41 +43,56 @@ Verified standalone binaries are distributed directly through the **[RMediaTech 
 | **Linux (Static Musl)** | `x86_64` | `c34dd9a25a4042289a453b87e8d7bf12e4fb7dbd46c71006cc013bb437a21a88` | [Download (6.7 MB)](https://rmediatech.com/bin/aegis) |
 | **Windows (Standalone PE)** | `x86_64` | `2d198c8cf3f819a471f6c46defdd9881e6ab494da394c20caa77e4e16ae1124b` | [Download (9.3 MB)](https://rmediatech.com/bin/aegis.exe) |
 
-### 1-Click Stream Download & Installation
+### Direct Download & Installation (Linux & Windows)
 ```bash
-# 1-Click Stream Install
-curl -sSL https://rmediatech.com/install/aegis | sh
-
-# Or Direct Binary Download
-curl -sSL https://rmediatech.com/bin/aegis -o aegis
+# Linux (x86_64 Static Musl)
+curl -sSL https://github.com/rmediatech/aegis-dist/releases/download/v0.5.1/aegis-v0.5.1-linux-x86_64 -o aegis
 chmod +x aegis
+```
+
+```powershell
+# Windows (x86_64 Standalone PE — PowerShell)
+Invoke-WebRequest -Uri "https://github.com/rmediatech/aegis-dist/releases/download/v0.5.1/aegis-v0.5.1-windows-x86_64.exe" -OutFile "aegis.exe"
+Get-FileHash .\aegis.exe -Algorithm SHA256
 ```
 
 ### Cryptographic Provenance Verification (`SOVEREIGN-SIGN-01`)
 All releases are cryptographically sealed by `Rick Walker (Sovereign Release Signing Key) <rick@rmediatech.com>` (Key ID: `4E428019A109578B`):
 
 ```bash
-# Import Public Key
-curl -sSL https://rmediatech.com/SOVEREIGN_RELEASE_KEY.asc | gpg --import
-
-# Verify Detached OpenPGP Signature
-curl -sSL https://rmediatech.com/signatures/aegis -o aegis.asc
-gpg --verify aegis.asc aegis
+# Import Public Key & Verify Master Checksum Manifest
+curl -sSL https://github.com/rmediatech/aegis-dist/releases/download/v0.5.1/SOVEREIGN_RELEASE_KEY.asc | gpg --import
+curl -sSL https://github.com/rmediatech/aegis-dist/releases/download/v0.5.1/SHA256SUMS -o SHA256SUMS
+curl -sSL https://github.com/rmediatech/aegis-dist/releases/download/v0.5.1/SHA256SUMS.asc -o SHA256SUMS.asc
+gpg --verify SHA256SUMS.asc SHA256SUMS
 ```
 
 ---
 
 ## 🚀 Quickstart
 
+### Linux
 ```bash
 # Verify configuration and zone files
-aegis check --config /etc/aegis/aegis.toml
+./aegis check --config /etc/aegis/aegis.toml
 
 # Run outside-in perimeter exposure audit
-aegis audit-surface --self-check --config /etc/aegis/aegis.toml
+./aegis audit-surface --self-check --config /etc/aegis/aegis.toml
 
 # Start the sovereign DNS daemon
-aegis serve --config /etc/aegis/aegis.toml
+./aegis serve --config /etc/aegis/aegis.toml
+```
+
+### Windows (PowerShell)
+```powershell
+# Verify configuration and zone files
+.\aegis.exe check --config C:\aegis\aegis.toml
+
+# Run outside-in perimeter exposure audit
+.\aegis.exe audit-surface --self-check --config C:\aegis\aegis.toml
+
+# Start the sovereign DNS daemon
+.\aegis.exe serve --config C:\aegis\aegis.toml
 ```
 
 ---
