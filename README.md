@@ -58,7 +58,7 @@ Get-FileHash .\aegis.exe -Algorithm SHA256
 ```
 
 ### Cryptographic Provenance Verification (`SOVEREIGN-SIGN-01`)
-All releases are cryptographically sealed by `Rick Walker (Sovereign Release Signing Key) <rick@rmediatech.com>` (Key ID: `4E428019A109578B`):
+All releases are cryptographically sealed by `RMediaTech LLC (Sovereign Release Signing Key) <rick@rmediatech.com>` (Key ID: `4E428019A109578B`):
 
 ```bash
 # Import Public Key & Verify Master Checksum Manifest
@@ -138,4 +138,4 @@ $ gpg --verify aegis.asc aegis
 
 ## 🛡️ License & Provenance
 
-Dual-licensed under MIT OR Apache-2.0. Cryptographically sealed by Rick Walker (`4E428019A109578B`).
+Dual-licensed under MIT OR Apache-2.0. Cryptographically sealed by RMediaTech LLC (`4E428019A109578B`).
