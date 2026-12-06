@@ -128,7 +128,7 @@ We permanently reject superficial mocks. `aegis` is forged across a **Tri-Dimens
 
 ```bash
 # Verify cryptographic release provenance
-$ aletheia scan /path/to/aegis
+$ gpg --verify SHA256SUMS.asc SHA256SUMS && sha256sum -c SHA256SUMS --ignore-missing
 
 # Verify detached OpenPGP signature
 $ gpg --verify aegis.asc aegis
