@@ -5,7 +5,6 @@
 
 [![Release](https://img.shields.io/badge/Release-v0.5.1-brightgreen.svg)](https://github.com/rmediatech/aegis-dist/releases/tag/v0.5.1)
 [![Sovereign Lineage: 4E428019A109578B](https://img.shields.io/badge/lineage-4E428019A109578B-00e5ff.svg)](https://rmediatech.com)
-[![Standard: SOVEREIGN-SIBLING-01](https://img.shields.io/badge/standard-SOVEREIGN--SIBLING--01-green.svg)](https://rmediatech.com)
 [![Downloads](https://img.shields.io/badge/Downloads-rmediatech.com%2Fdownloads-blue.svg)](https://rmediatech.com/downloads)
 [![Reality Crucible](https://img.shields.io/badge/Reality%20Crucible-60%2F60%20Passed%20(100%25)-brightgreen.svg)](#)
 [![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Windows-blue.svg)](#)
@@ -107,14 +106,9 @@ gpg --verify SHA256SUMS.asc SHA256SUMS
 
 ---
 
-## 🤝 Universal Sovereign Sibling Bloodline (`SOVEREIGN-SIBLING-01`)
+## 🔐 Tamper-Evident Provenance & Authenticated Ingress
 
-Every compiled `aegis` release binary embeds the immutable Sovereign Lineage Watermark (`4E428019A109578B`) and canary token preimage. When sibling solutions (`phylax`, `propylea`, `vigil`, `optic`, `bastion`, `vox`, `conduit`) interface across the private mesh, they execute a nonced, constant-time challenge-response handshake (`HMAC-SHA256` anti-replay $\le 60$s window):
-
-* **Privileged DNS Ingress & Zero-Latency Resolution**: Authenticated siblings automatically bypass Response Rate Limiting (RRL) ceilings for unrestricted mesh coordination.
-* **Mutual Bloodline Verification**: Zero cloud callbacks, zero external identity vendors. Peer identity is cryptographically proven directly on the wire.
-* **Autonomous Fleet Governance**: Centrally governed via the `sovereign-sibling` engine and `sibling` CLI for instant node authorization, quarantine, or revocation.
-
+Every release binary is built deterministically with embedded cryptographic build provenance and dual-signed (`SHA256SUMS` + OpenPGP) so operators can verify binary authenticity before execution. Service-to-service endpoints support constant-time HMAC-authenticated ingress with anti-replay protection.
 ---
 
 ## 🧪 The Tri-Dimensional Reality Crucible (`SOVEREIGN-REALITY-3D-01`)
@@ -133,7 +127,7 @@ We permanently reject superficial mocks. `aegis` is forged across a **Tri-Dimens
    - Resilient against burst UDP packet dropouts, interface flap events, clock drift jumps, and sudden power interrupts with zero zone corruption.
 
 ```bash
-# Verify cryptographic provenance canary via Aletheia
+# Verify cryptographic release provenance
 $ aletheia scan /path/to/aegis
 
 # Verify detached OpenPGP signature
