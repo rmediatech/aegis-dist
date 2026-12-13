@@ -58,7 +58,7 @@ Get-FileHash .\aegis.exe -Algorithm SHA256
 ```
 
 ### Cryptographic Provenance Verification (`SOVEREIGN-SIGN-01`)
-All releases are cryptographically sealed by `RMediaTech LLC (Sovereign Release Signing Key) <rick@rmediatech.com>` (Key ID: `4E428019A109578B`):
+All releases are cryptographically sealed by `RMediaTech LLC (Sovereign Release Signing Key) <support@rmediatech.com>` (Key ID: `4E428019A109578B`):
 
 ```bash
 # Import Public Key & Verify Master Checksum Manifest

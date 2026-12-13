@@ -102,7 +102,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Documentation and test configurations for Linux (systemd, static Linux), macOS (launchd, BSD dig), and Windows (PowerShell, `Resolve-DnsName`, NSSM service wrapper).
 
 ### Changed
-- **Deconstructed CLI Architecture (`AGY-RULE-SOVEREIGN-FLAGSHIP-01`)**:
+- **Deconstructed CLI Architecture (`Sovereign CLI Standard`)**:
   - Rebuilt `src/main.rs` into a pristine 13-line lifecycle shell (was 261 lines).
   - Extracted CLI definitions and async execution into dedicated modular runner `src/cli.rs`, exported via `src/lib.rs`.
 
