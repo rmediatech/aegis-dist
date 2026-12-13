@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`[Telemetry / Modularity]` Unified `sovereign-telemetry` SST & Shared OJP Utility Modules (`sovereign-net`, `sovereign-crypto-core`)**:
   - *Root Cause Dissection*: Telemetry emission and low-level cryptographic/network helpers were duplicated across sibling daemons, increasing audit surface and drift risk.
   - *Architectural & Mathematical Resolution*: Wired unified `sovereign-telemetry` SST into Aegis DNS, migrated shared crypto/net primitives to `sovereign-crypto-core` and `sovereign-net`, and recompiled dual-signed Linux (`x86_64-unknown-linux-musl`) and Windows (`x86_64-pc-windows-gnu`) standalone binaries.
-  - *Empirical Verification*: Full release workspace test suite (`sovereign test suite`) passed; detached GPG signature verified (`4E428019A109578B`).
+  - *Empirical Verification*: Full adversarial verification suite passed; detached GPG signature verified (`4E428019A109578B`).
 
 ## [0.5.0] - 2026-11-26
 
