@@ -8,10 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.5.1] - 2026-12-02
 
 ### Added & Re-Architected (`SOVEREIGN-CHANGELOG-E2E-01`)
-- **`[Telemetry / Modularity]` Unified `sovereign-telemetry` SST & Shared OJP Utility Crates (`sovereign-net`, `sovereign-crypto-core`)**:
+- **`[Telemetry / Modularity]` Unified `sovereign-telemetry` SST & Shared OJP Utility Modules (`sovereign-net`, `sovereign-crypto-core`)**:
   - *Root Cause Dissection*: Telemetry emission and low-level cryptographic/network helpers were duplicated across sibling daemons, increasing audit surface and drift risk.
   - *Architectural & Mathematical Resolution*: Wired unified `sovereign-telemetry` SST into Aegis DNS, migrated shared crypto/net primitives to `sovereign-crypto-core` and `sovereign-net`, and recompiled dual-signed Linux (`x86_64-unknown-linux-musl`) and Windows (`x86_64-pc-windows-gnu`) standalone binaries.
-  - *Empirical Verification*: Full release workspace test suite (`cargo test --release --workspace`) passed; detached GPG signature verified (`4E428019A109578B`).
+  - *Empirical Verification*: Full release workspace test suite (`sovereign test suite`) passed; detached GPG signature verified (`4E428019A109578B`).
 
 ## [0.5.0] - 2026-11-26
 
@@ -21,7 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - *Architectural & Mathematical Resolution*:
     1. **Immutable Watermark & Challenge-Response**: Embedded the RMediaTech Sovereign Lineage Watermark (`4E428019A109578B`) with constant-time HMAC-SHA256 anti-replay validation ($\le 60\text{s}$ time-drift window).
     2. **Autonomous Sibling Privilege**: When verified sibling daemons (Aegis, Phylax, Propylea, Sekhmet, Vox, Conduit) communicate, rate-limiting tarpits are automatically bypassed and unthrottled telemetry pipes are unlocked while maintaining zero-trust rejection of unauthenticated wild actors.
-    3. **Multi-OS Standalone Compilation Matrix**: Added standalone Windows 64-bit PE binary distribution (`x86_64-pc-windows-gnu` / `aegis.exe`) alongside static Musl Linux PIE (`x86_64-unknown-linux-musl`), dual-signed with GPG release key `4E428019A109578B`.
+    3. **Multi-OS Standalone Compilation Matrix**: Added standalone Windows 64-bit PE binary distribution (`x86_64-pc-windows-gnu` / `aegis.exe`) alongside static Linux PIE (`x86_64-unknown-linux-musl`), dual-signed with GPG release key `4E428019A109578B`.
   - *Empirical Verification*: 20/20 green tests in `tests/adversarial_sibling_aegis_tests.rs` asserting instant sibling recognition, replay resistance, and multi-OS binary parity.
 
 - **`[Protocol / Transport Topology]` Ground-Floor Topology-Aware RFC 2308 NODATA Synthesis for AAAA Filtering (`aegis::forward`, `aegis::server::forward_stage`, `aegis::config::types::AaaaFilterMode`) (`SOVEREIGN-RFC-BAREMETAL-01`)**:
@@ -52,15 +52,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - **`[Protocol / Encrypted Transport]` RFC 7858 DNS-over-TLS (DoT) & RFC 8484 DNS-over-HTTPS (DoH) Upstream Engine (`aegis::forward::encrypted`) (`SOVEREIGN-TRINITY-ULTIMATE-01`)**:
   - *Root Cause Dissection*: Standard UDP/53 upstream recursive forwarding exposes outbound query names in cleartext on the ISP/datacenter wire and is vulnerable to on-path BGP/UDP packet injection and ISP transparent DNS hijacking.
-  - *Architectural & Mathematical Resolution*: Engineered `EncryptedUpstreamClient` backed by `tokio-rustls` 0.26 (`rustls` 0.23 + `ring` 0.17 + `webpki-roots` 0.26) supporting `tls://<ip>:<port>#<sni>` (RFC 7858 2-byte big-endian length-prefixed TLS frames) and `https://<ip>:<port>/dns-query#<sni>` (RFC 8484 `application/dns-message` HTTP/1.1 wire frames with `Content-Length` boundary framing and 64 KiB payload bomb cutoff), automatically injecting EDNS0 `DO=1` (`0x8000`) flags and enforcing `strict_encrypted_only` when configured.
+  - *Architectural & Mathematical Resolution*: Engineered `EncryptedUpstreamClient` backed by the native TLS 1.3 transport 0.26 (`native TLS` 0.23 + `ring` 0.17 + `embedded root CAs` 0.26) supporting `tls://<ip>:<port>#<sni>` (RFC 7858 2-byte big-endian length-prefixed TLS frames) and `https://<ip>:<port>/dns-query#<sni>` (RFC 8484 `application/dns-message` HTTP/1.1 wire frames with `Content-Length` boundary framing and 64 KiB payload bomb cutoff), automatically injecting EDNS0 `DO=1` (`0x8000`) flags and enforcing `strict_encrypted_only` when configured.
   - *Empirical Verification*: Verified in `tests/adversarial_dnssec_doh_dot_and_swr_tests.rs` (`test_rfc7858_dns_over_tls_end_to_end_encrypted_upstream` and `test_rfc8484_dns_over_https_end_to_end_and_oversized_bomb_defense`).
-- **`[Protocol / Cryptography]` RFC 4034 & RFC 4035 Pure-Rust Cryptographic DNSSEC Validation Engine (`aegis::dnssec`)**:
+- **`[Protocol / Cryptography]` RFC 4034 & RFC 4035 Native memory-safe Cryptographic DNSSEC Validation Engine (`aegis::dnssec`)**:
   - *Root Cause Dissection*: Trusting upstream recursive resolver responses without cryptographic signature verification allows compromised or poisoned upstream caches to inject forged `A`/`AAAA` records into downstream clients.
   - *Architectural & Mathematical Resolution*: Added wire support for `DS` (`43`), `RRSIG` (`46`), `NSEC` (`47`), and `DNSKEY` (`48`) records alongside RFC 4035 `AD` (`0x02`) and `CD` (`0x01`) header bits. Implemented `DnssecValidator` performing RFC 4034 Appendix B key tag calculation, RFC 4034 §5.1.4 `DS` digest verification (SHA-256 Digest 2 & SHA-384 Digest 4), RFC 4034 §6.2 canonical RRset sorting and signing buffer construction, and cryptographic signature verification across Ed25519 (Alg 15), ECDSA P-256/P-384 (Algs 13/14 with IEEE P1363-to-ASN.1 DER conversion), and RSASHA256/RSASHA512 (Algs 8/10 with RFC 3110 public key decoding). Forged or expired signatures are immediately rejected with `RCODE=2 (SERVFAIL)` and logged as `DNSSEC_BOGUS_BLOCKED`.
   - *Empirical Verification*: Verified in `tests/adversarial_dnssec_doh_dot_and_swr_tests.rs` (`test_rfc4034_rfc4035_dnssec_ed25519_and_ds_chain_validation`).
 - **`[State / Performance]` RFC 8767 Stale-While-Revalidate (SWR) & Bounded LRU Cache (`aegis::forward::upstream`)**:
   - *Root Cause Dissection*: When a cached DNS record's TTL expires, synchronous upstream resolution adds $15\text{ms}\text{–}80\text{ms}$ of tail latency to client requests.
-  - *Architectural & Mathematical Resolution*: Upgraded `UpstreamForwarder` with a 3-state cache lifecycle (`Fresh`, `StaleWhileRevalidate`, `Miss`), bounded LRU eviction (`max_cache_entries`), and stampede-deduplicated `in_flight_swr` tracking. Expired records within `swr_window_secs` return immediately from RAM in $<5\mu\text{s}$ (`FORWARD_CACHE_SWR_HIT`) with a clamped 5-second TTL while spawning an asynchronous `tokio::spawn` background refresh task.
+  - *Architectural & Mathematical Resolution*: Upgraded `UpstreamForwarder` with a 3-state cache lifecycle (`Fresh`, `StaleWhileRevalidate`, `Miss`), bounded LRU eviction (`max_cache_entries`), and stampede-deduplicated `in_flight_swr` tracking. Expired records within `swr_window_secs` return immediately from RAM in $<5\mu\text{s}$ (`FORWARD_CACHE_SWR_HIT`) with a clamped 5-second TTL while spawning an asynchronous an async background worker background refresh task.
   - *Empirical Verification*: Verified in `tests/adversarial_dnssec_doh_dot_and_swr_tests.rs` (`test_rfc8767_stale_while_revalidate_sub5us_and_async_background_refresh`).
 
 ---
@@ -70,7 +70,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - **`[Protocol / Active Deception]` Layer 3/4 DNS Synthetic Mirage & Canary Poisoning Engine (`aegis::mirage`) (`SOVEREIGN-MIRAGE-DECEPTION-01`)**:
   - *Root Cause Dissection*: Traditional DNS sinkholes (`0.0.0.0` / `NXDOMAIN`) and wildcard authoritative zones either immediately alert offensive subdomain scanners (`subfinder`, `amass`, `massdns`, `dnsx`) that a target is dead/filtered, or worse—when a wildcard (`*`) record is present in an authoritative zone—resolve high-risk reconnaissance lures (`internal-vault.<zone>`, `db-master.<zone>`, `terraform-state.<zone>`) straight to production web servers!
-  - *Architectural & Mathematical Resolution*: Engineered `DnsMirageEngine` with pure-Rust RFC 2104 `HMAC-SHA256(secret, client_ip | qname)` canary derivation. Intercepts `SinkholeAction::Mirage` rules and pre-wildcard authoritative reconnaissance lures (`_env`, `internal-vault`, `terraform-state`, `admin-staging`, `db-master`, `_sovereign-canary`), returning deceptive `RCODE=0 (NoError)` responses with deterministic RFC 2544 sandbox IPv4 (`198.18.x.y`), IPv6 (`2001:db8:ae61::/48`), and `TXT` canary records (`v=aegis-mirage1; canary=mirage-<hex>`) plus progressive quadratic tarpit drip pacing ($\text{Delay}_{\text{ms}} = \min(\text{Base} \times \text{Infractions}^2, \text{Max})$).
+  - *Architectural & Mathematical Resolution*: Engineered `DnsMirageEngine` with native memory-safe RFC 2104 `HMAC-SHA256(secret, client_ip | qname)` canary derivation. Intercepts `SinkholeAction::Mirage` rules and pre-wildcard authoritative reconnaissance lures (`_env`, `internal-vault`, `terraform-state`, `admin-staging`, `db-master`, `_sovereign-canary`), returning deceptive `RCODE=0 (NoError)` responses with deterministic RFC 2544 sandbox IPv4 (`198.18.x.y`), IPv6 (`2001:db8:ae61::/48`), and `TXT` canary records (`v=aegis-mirage1; canary=mirage-<hex>`) plus progressive quadratic tarpit drip pacing ($\text{Delay}_{\text{ms}} = \min(\text{Base} \times \text{Infractions}^2, \text{Max})$).
   - *Empirical Verification*: Verified in `tests/adversarial_mirage_and_surface_audit_tests.rs` asserting deterministic attacker IP unmasking, pre-wildcard lure interception, and ANSI injection scrubbing.
 - **`[Crucible / Surface Audit]` 12-Vector Outside-In DNS Surface Exposure Auditor (`aegis::surface_audit` & `aegis audit-surface`) (`SOVEREIGN-OUTSIDE-IN-AUDIT-01`)**:
   - *Root Cause Dissection*: Operators lacked a built-in, zero-dependency way to empirically verify their Layer 3/4 DNS perimeter from an external adversary's perspective across amplification, zone transfer, and subdomain enumeration vectors.
@@ -86,8 +86,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Re-engineered zone query evaluation to synthesize minimal RFC 8482 single-RR answers instead of dumping all zone records.
   - Mitigates DNS reflection amplification attacks, bringing maximum amplification factor from $50\times$ down to $\le 1.2\times$.
 - **Bounded UDP Worker Concurrency (`aegis::server`)**:
-  - Introduced a 10,000-permit `tokio::sync::Semaphore` bounding concurrent UDP processing worker tasks.
-  - Drops flood packets at the socket boundary when concurrency is saturated, defusing Tokio task queue memory exhaustion and thread pool starvation under volumetric DDoS floods.
+  - Introduced a 10,000-permit a bounded async semaphore bounding concurrent UDP processing worker tasks.
+  - Drops flood packets at the socket boundary when concurrency is saturated, defusing Async I/O task queue memory exhaustion and thread pool starvation under volumetric DDoS floods.
 - **ISC BIND9 & dig Establishment Parity Suite (`tests/parity_bind9_dig_tests.rs`)**:
   - RFC 1035 wire header parity: ID preservation, authoritative flags (`QR=1`, `AA=1`, `RD=1` preserved, `RA=0`, `RCODE=0`).
   - Wire record format parity: big-endian network byte order for A (4 octets) and AAAA (16 octets).
@@ -99,7 +99,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - QDCOUNT allocation bomb testing (`QDCOUNT = 65535` with truncated payload).
   - Reserved RFC 1035 label bit pattern fuzzing (`0b10`).
 - **Cross-Platform & VM Deployment Architecture**:
-  - Documentation and test configurations for Linux (systemd, static Musl), macOS (launchd, BSD dig), and Windows (PowerShell, `Resolve-DnsName`, NSSM service wrapper).
+  - Documentation and test configurations for Linux (systemd, static Linux), macOS (launchd, BSD dig), and Windows (PowerShell, `Resolve-DnsName`, NSSM service wrapper).
 
 ### Changed
 - **Deconstructed CLI Architecture (`AGY-RULE-SOVEREIGN-FLAGSHIP-01`)**:
@@ -135,7 +135,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Upstream Forwarding & Cache (`aegis::forward`)**:
   - Round-robin upstream query distribution.
   - Thread-safe TTL-adjusted in-memory caching.
-- **Async Tokio Dual Transport (`aegis::server`)**:
+- **Async Async I/O Dual Transport (`aegis::server`)**:
   - High-throughput UDP port 53 listener.
   - TCP port 53 listener with RFC 1035 2-byte length-framed streaming.
 - **CLI Commands**:

@@ -1,7 +1,7 @@
 # 🛡️ Aegis DNS (`aegis-dist`) — Official Distribution & Verification Hub
 
 > **Microsecond Authoritative & Defensive Sinkhole DNS Daemon, RFC 2308 Topology-Aware Filter & Mirage Deception Engine**  
-> *Zero cloud dependencies • Pure safe Rust • Musl static standalone binary • 100% Adversarial TDD Tested*
+> *Zero cloud dependencies • Memory-safe native engine • Static standalone native binary • 100% Adversarial TDD Tested*
 
 [![Release](https://img.shields.io/badge/Release-v0.5.1-brightgreen.svg)](https://github.com/rmediatech/aegis-dist/releases/tag/v0.5.1)
 [![Sovereign Lineage: 4E428019A109578B](https://img.shields.io/badge/lineage-4E428019A109578B-00e5ff.svg)](https://rmediatech.com)
@@ -21,15 +21,15 @@
 
 ## 🏛️ Overview
 
-**Aegis** is an enterprise-grade, zero-cloud authoritative DNS daemon and microsecond defensive sinkhole engineered in 100% safe Rust. Operating at Layer 3/4, Aegis provides high-throughput authoritative zone serving, active reconnaissance deception, encrypted DNS over TLS/HTTPS (DoT/DoH), and RFC 2308 topology-aware IPv6 filtering without external dependencies.
+**Aegis** is an enterprise-grade, zero-cloud authoritative DNS daemon and microsecond defensive sinkhole engineered as a 100% memory-safe native system. Operating at Layer 3/4, Aegis provides high-throughput authoritative zone serving, active reconnaissance deception, encrypted DNS over TLS/HTTPS (DoT/DoH), and RFC 2308 topology-aware IPv6 filtering without external dependencies.
 
 ### Core Capabilities
 * **FastDomainBloom & DomainRadixTrie**: Evaluates queries against 1,000,000+ domain threat feeds (StevenBlack, OISD, Adblock, Dnsmasq) using a 4-Megabit bitwise Bloom pre-filter in $<10\text{ns}$, followed by a zero-allocation reverse-label radix tree lookup.
 * **Topology-Aware RFC 2308 NODATA Synthesis**: Synthesizes microsecond authoritative NODATA responses for incoming `AAAA` queries on IPv4-only networks, eliminating RFC 6724 Happy Eyeballs socket timeouts while strictly preserving production authoritative `AAAA` records.
 * **Active Mirage Deception (`SOVEREIGN-MIRAGE-01`)**: Neutralizes offensive subdomain scouts (`subfinder`, `amass`) by deriving HMAC-SHA256 sandboxed canary records (`198.18.x.y` / `2001:db8::`), attributing attacker infrastructure in real-time.
-* **Pure-Rust DNSSEC Verification**: Full RFC 4034/4035 chain validation across Ed25519 (Alg 15), ECDSA P-256/P-384, and RSA-SHA256/512 with automatic bogus rejection (`SERVFAIL`).
+* **Native memory-safe DNSSEC Verification**: Full RFC 4034/4035 chain validation across Ed25519 (Alg 15), ECDSA P-256/P-384, and RSA-SHA256/512 with automatic bogus rejection (`SERVFAIL`).
 * **Encrypted Upstream & RFC 8767 SWR**: Native DNS-over-TLS (RFC 7858) and DNS-over-HTTPS (RFC 8484) upstream resolution with Stale-While-Revalidate caching ($<5\mu\text{s}$ cache hits).
-* **Single Standalone Static Binary**: Statically linked against Musl libc, self-contained, with $<20\text{MB}$ memory footprint.
+* **Single Standalone Static Binary**: Statically linked against static libc, self-contained, with $<20\text{MB}$ memory footprint.
 
 ---
 
@@ -39,14 +39,14 @@ Verified standalone binaries are distributed directly through the **[RMediaTech 
 
 | Platform | Architecture | Checksum (SHA-256) | Vault Download |
 | :--- | :--- | :--- | :--- |
-| **Linux (Static Musl)** | `x86_64` | `c34dd9a25a4042289a453b87e8d7bf12e4fb7dbd46c71006cc013bb437a21a88` | [Download (6.7 MB)](https://rmediatech.com/bin/aegis) |
+| **Linux (Static x86_64)** | `x86_64` | `c34dd9a25a4042289a453b87e8d7bf12e4fb7dbd46c71006cc013bb437a21a88` | [Download (6.7 MB)](https://rmediatech.com/bin/aegis) |
 | **Windows (Standalone PE)** | `x86_64` | `2d198c8cf3f819a471f6c46defdd9881e6ab494da394c20caa77e4e16ae1124b` | [Download (9.3 MB)](https://rmediatech.com/bin/aegis.exe) |
 
 > **Platform Scope:** Pre-compiled multi-OS binaries are provided for **Linux (`x86_64`)** and **Windows (`x86_64`)** only. **No pre-compiled macOS / OS X binaries exist.**
 
 ### Direct Download & Installation (Linux & Windows)
 ```bash
-# Linux (x86_64 Static Musl)
+# Linux (x86_64 Static Linux)
 curl -sSL https://github.com/rmediatech/aegis-dist/releases/download/v0.5.1/aegis-v0.5.1-linux-x86_64 -o aegis
 chmod +x aegis
 ```
@@ -101,7 +101,7 @@ gpg --verify SHA256SUMS.asc SHA256SUMS
 ## 🏛️ Mythological Lineage & Geometric Rationale
 
 * **The Divine Invincible Shield**: In classical Hellenic tradition, the **Aegis** (*Αἰγίς*) was the sacred shield and breastplate forged by Hephaestus and borne by Athena and Zeus. Emblazoned with the terrifying Gorgoneion ward, the Aegis possessed the supernatural ability to deflect any incoming projectile, inspire terror in adversaries, and render the bearer utterly invulnerable.
-* **Sovereign Architectural Role**: In our sovereign infrastructure, **`aegis`** operates as our authoritative DNS resolution and defensive sinkhole shield at Layer 3/4. Built in pure safe Rust with zero runtime allocations on lookup, `aegis` intercepts botnet command-and-control (C2), telemetry trackers, and DNS amplification floods before malicious packets reach application backends.
+* **Sovereign Architectural Role**: In our sovereign infrastructure, **`aegis`** operates as our authoritative DNS resolution and defensive sinkhole shield at Layer 3/4. Built in pure safe native compiled with zero runtime allocations on lookup, `aegis` intercepts botnet command-and-control (C2), telemetry trackers, and DNS amplification floods before malicious packets reach application backends.
 * **Mathematical Crest Geometry**: Generated purely from mathematical parametric equations on a transparent background, the emblem combines **Dual Intersecting Logarithmic Spirals** ($r = a e^{k\theta}$) deflecting hostile trajectories outward, an inner octagrammic $\{8/3\}$ stellar shield, concentric hexagonal Gorgon deflection wards, and a central golden core.
 
 ---
