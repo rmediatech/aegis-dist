@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.2] - 2026-12-23
+
+### Hardened & Verified (`SOVEREIGN-CHANGELOG-E2E-01`)
+- **`[Wire / Parser]` Allocation Bomb & Malformed DNS Guard**: Bounded DNS label/pointer decompression and wire frame allocations to prevent amplification or OOM on hostile UDP/TCP packets.
+- **`[Resolver / Cache]` `CD=1` & `SWR` Hardening**: Hardened Checking-Disabled (`CD=1`) forwarding and stale-while-revalidate bounds alongside adaptive RRL limits.
+- **`[Telemetry]` Unified `sovereign-telemetry` v0.2.1**: Full-field SHA-256 forensic hash sealing and wire/protocol telemetry.
+- **Empirical Verification**: Full unit/binary E2E crucible + live VM `dig` sinkhole (`NXDOMAIN`), Mirage canary (`198.18.156.164` + HMAC `TXT`), and 25-query RRL burst passed cleanly.
+
 ## [0.5.1] - 2026-12-02
 
 ### Added & Re-Architected (`SOVEREIGN-CHANGELOG-E2E-01`)
@@ -27,8 +35,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`[Protocol / Transport Topology]` Ground-Floor Topology-Aware RFC 2308 NODATA Synthesis for AAAA Filtering (`aegis::forward`, `aegis::server::forward_stage`, `aegis::config::types::AaaaFilterMode`) (`SOVEREIGN-RFC-BAREMETAL-01`)**:
   - *Root Cause Dissection*: On customer networks where local routers advertise IPv6 link-local/ULA prefixes without valid upstream default IPv6 WAN routing (`::/0`), forwarding upstream public `AAAA` records triggers RFC 6724 "Happy Eyeballs" socket timeout penalties across Android, Linux, and Apple network stacks. Sockets attempt unreachable IPv6 destinations first, incurring up to 2,000ms timeouts per connection and generating tens of thousands of `ENETUNREACH` socket failure loops across streaming media apps (e.g. Pluto TV, YouTube, Instagram).
   - *Architectural & Mathematical Resolution*:
-    1. **`AaaaFilterMode` Configuration Primitive**: Added `AaaaFilterMode` enum to [`src/config/types.rs`](file://$HOME/types.rs) with three deterministic operational modes: `Passthrough` (default), `FilterV4Transport` (synthesizes NODATA for queries originating over IPv4 transport), and `FilterAlways`.
-    2. **Stage-3 Microsecond Synthesis**: In [`src/server/forward_stage.rs`](file://$HOME/forward_stage.rs), incoming recursive `RecordType::AAAA` queries matching the filter criteria immediately synthesize an authoritative RFC 2308 NODATA response (`RCode::NoError`, `answers: []`, `RA=true`, `AA=false`) in $< 12\mu\text{s}$ logged as `AAAA_FILTER_RFC2308_NODATA`.
+    1. **`AaaaFilterMode` Configuration Primitive**: Added `AaaaFilterMode` enum to `src/config/types.rs` with three deterministic operational modes: `Passthrough` (default), `FilterV4Transport` (synthesizes NODATA for queries originating over IPv4 transport), and `FilterAlways`.
+    2. **Stage-3 Microsecond Synthesis**: In `src/server/forward_stage.rs`, incoming recursive `RecordType::AAAA` queries matching the filter criteria immediately synthesize an authoritative RFC 2308 NODATA response (`RCode::NoError`, `answers: []`, `RA=true`, `AA=false`) in $< 12\mu\text{s}$ logged as `AAAA_FILTER_RFC2308_NODATA`.
     3. **Authoritative Preservation Invariant**: Evaluated strictly in Stage 3 (Forwarding), ensuring that authoritative zones (Stage 2) preserving production `AAAA` records (e.g. `rmediatech.com`, `matrix.rmediatech.com`) remain 100% intact and resolvable worldwide without filtering.
   - *Empirical Verification*: Verified in `tests/adversarial_topology_aware_aaaa_filter_tests.rs` asserting RFC 2308 zero-answer synthesis on IPv4 transport, authoritative `AAAA` preservation, and upstream fallback failure in passthrough mode.
 
