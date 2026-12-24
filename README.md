@@ -3,7 +3,7 @@
 > **Microsecond Authoritative & Defensive Sinkhole DNS Daemon, RFC 2308 Topology-Aware Filter & Mirage Deception Engine**  
 > *Zero cloud dependencies • Memory-safe native engine • Static standalone native binary • 100% Adversarial TDD Tested*
 
-[![Release](https://img.shields.io/badge/Release-v0.5.1-brightgreen.svg)](https://github.com/rmediatech/aegis-dist/releases/tag/v0.5.1)
+[![Release](https://img.shields.io/badge/Release-v0.5.2-brightgreen.svg)](https://github.com/rmediatech/aegis-dist/releases/tag/v0.5.2)
 [![Sovereign Lineage: 4E428019A109578B](https://img.shields.io/badge/lineage-4E428019A109578B-00e5ff.svg)](https://rmediatech.com)
 [![Downloads](https://img.shields.io/badge/Downloads-rmediatech.com%2Fdownloads-blue.svg)](https://rmediatech.com/downloads)
 [![Reality Crucible](https://img.shields.io/badge/Reality%20Crucible-60%2F60%20Passed%20(100%25)-brightgreen.svg)](#)
@@ -47,13 +47,13 @@ Verified standalone binaries are distributed directly through the **[RMediaTech 
 ### Direct Download & Installation (Linux & Windows)
 ```bash
 # Linux (x86_64 Static Linux)
-curl -sSL https://github.com/rmediatech/aegis-dist/releases/download/v0.5.1/aegis-v0.5.1-linux-x86_64 -o aegis
+curl -sSL https://github.com/rmediatech/aegis-dist/releases/download/v0.5.2/aegis-v0.5.2-linux-x86_64 -o aegis
 chmod +x aegis
 ```
 
 ```powershell
 # Windows (x86_64 Standalone PE — PowerShell)
-Invoke-WebRequest -Uri "https://github.com/rmediatech/aegis-dist/releases/download/v0.5.1/aegis-v0.5.1-windows-x86_64.exe" -OutFile "aegis.exe"
+Invoke-WebRequest -Uri "https://github.com/rmediatech/aegis-dist/releases/download/v0.5.2/aegis-v0.5.2-windows-x86_64.exe" -OutFile "aegis.exe"
 Get-FileHash .\aegis.exe -Algorithm SHA256
 ```
 
@@ -62,9 +62,9 @@ All releases are cryptographically sealed by `RMediaTech LLC (Sovereign Release 
 
 ```bash
 # Import Public Key & Verify Master Checksum Manifest
-curl -sSL https://github.com/rmediatech/aegis-dist/releases/download/v0.5.1/SOVEREIGN_RELEASE_KEY.asc | gpg --import
-curl -sSL https://github.com/rmediatech/aegis-dist/releases/download/v0.5.1/SHA256SUMS -o SHA256SUMS
-curl -sSL https://github.com/rmediatech/aegis-dist/releases/download/v0.5.1/SHA256SUMS.asc -o SHA256SUMS.asc
+curl -sSL https://github.com/rmediatech/aegis-dist/releases/download/v0.5.2/SOVEREIGN_RELEASE_KEY.asc | gpg --import
+curl -sSL https://github.com/rmediatech/aegis-dist/releases/download/v0.5.2/SHA256SUMS -o SHA256SUMS
+curl -sSL https://github.com/rmediatech/aegis-dist/releases/download/v0.5.2/SHA256SUMS.asc -o SHA256SUMS.asc
 gpg --verify SHA256SUMS.asc SHA256SUMS
 ```
 
