@@ -7,11 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.5.2] - 2026-12-23
 
-### Hardened & Verified (`SOVEREIGN-CHANGELOG-E2E-01`)
-- **`[Wire / Parser]` Allocation Bomb & Malformed DNS Guard**: Bounded DNS label/pointer decompression and wire frame allocations to prevent amplification or OOM on hostile UDP/TCP packets.
-- **`[Resolver / Cache]` `CD=1` & `SWR` Hardening**: Hardened Checking-Disabled (`CD=1`) forwarding and stale-while-revalidate bounds alongside adaptive RRL limits.
-- **`[Telemetry]` Unified `sovereign-telemetry` v0.2.1**: Full-field SHA-256 forensic hash sealing and wire/protocol telemetry.
-- **Empirical Verification**: Full unit/binary E2E crucible + live VM `dig` sinkhole (`NXDOMAIN`), Mirage canary (`198.18.156.164` + HMAC `TXT`), and 25-query RRL burst passed cleanly.
+* **DNS wire allocation & decompression bounds**: Capped DNS label/pointer decompression and wire frame allocations so malformed UDP/TCP packets can't trigger amplification or OOM.
+* **`CD=1` & `SWR` hardening**: Tightened Checking-Disabled (`CD=1`) forwarding and stale-while-revalidate bounds under adaptive Response Rate Limiting (RRL).
+* **What we threw at it**: Binary E2E crucible + live Ubuntu VM `dig` tests verifying sinkhole `NXDOMAIN`, Mirage canary records (`198.18.156.164` + HMAC `TXT`), and a 25-query RRL burst.
 
 ## [0.5.1] - 2026-12-02
 
