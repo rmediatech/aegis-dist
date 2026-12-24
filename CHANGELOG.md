@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 * **DNS wire allocation & decompression bounds**: Capped DNS label/pointer decompression and wire frame allocations so malformed UDP/TCP packets can't trigger amplification or OOM.
 * **`CD=1` & `SWR` hardening**: Tightened Checking-Disabled (`CD=1`) forwarding and stale-while-revalidate bounds under adaptive Response Rate Limiting (RRL).
-* **What we threw at it**: Binary E2E crucible + live Ubuntu VM `dig` tests verifying sinkhole `NXDOMAIN`, Mirage canary records (`198.18.156.164` + HMAC `TXT`), and a 25-query RRL burst.
+* **What we threw at it**: Binary E2E crucible + live Ubuntu VM `dig` tests verifying sinkhole `NXDOMAIN`, Mirage canary records (`198.18.156.164` + HMAC `TXT`), and a 25-query RRL burst. Dual-signed Linux Musl & Windows `.exe` binaries (`4E428019A109578B`) plus optional `sovereign-telemetry` (`v0.2.1`) and `sovereign-ledger` (`v0.3.0`) CLI companions are available at `https://rmediatech.com/downloads`.
 
 ## [0.5.1] - 2026-12-02
 
