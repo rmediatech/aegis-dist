@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] - 2027-01-01
+
+* **Cold-Run `aegis sinkhole test` Guidance**: When invoked without an `aegis.toml` in the working directory, `aegis sinkhole test <domain>` now returns clear `--config <path/to/aegis.toml>` instructions instead of a raw OS `ENOENT` error (`61/61` tests passing).
+
 ## [0.5.2] - 2026-12-23
 
 * **DNS wire allocation & decompression bounds**: Capped DNS label/pointer decompression and wire frame allocations so malformed UDP/TCP packets can't trigger amplification or OOM.

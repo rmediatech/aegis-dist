@@ -6,7 +6,7 @@
 [![Release](https://img.shields.io/badge/Release-v0.5.2-brightgreen.svg)](https://github.com/rmediatech/aegis-dist/releases/tag/v0.5.2)
 [![Sovereign Lineage: 4E428019A109578B](https://img.shields.io/badge/lineage-4E428019A109578B-00e5ff.svg)](https://rmediatech.com)
 [![Downloads](https://img.shields.io/badge/Downloads-rmediatech.com%2Fdownloads-blue.svg)](https://rmediatech.com/downloads)
-[![Reality Crucible](https://img.shields.io/badge/Reality%20Crucible-60%2F60%20Passed%20(100%25)-brightgreen.svg)](#)
+[![Reality Crucible](https://img.shields.io/badge/Reality%20Crucible-61%2F61%20Passed%20(100%25)-brightgreen.svg)](#)
 [![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Windows-blue.svg)](#)
 [![Multi-OS Binaries](https://img.shields.io/badge/Multi--OS%20Binaries-Linux%20%26%20Windows-blueviolet.svg)](#)
 [![Provenance](https://img.shields.io/badge/Provenance-GPG%20Signed%20(SOVEREIGN--SIGN--01)-blueviolet.svg)](SOVEREIGN_RELEASE_KEY.asc)
